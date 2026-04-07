@@ -59,8 +59,8 @@ const Header = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-white transition-all duration-300 ${isScrolled ? "shadow-md" : "shadow-sm"}`}
-      style={{ position: "sticky", top: 0 }}
+      className={`bg-white transition-all duration-300 ${isScrolled ? "shadow-md" : "shadow-sm"}`}
+      style={{ position: "sticky", top: 0, zIndex: 60 }}
     >
       <div className="container mx-auto px-4 md:px-8 lg:px-12">
         <div className="flex justify-between items-center py-3 md:py-4">

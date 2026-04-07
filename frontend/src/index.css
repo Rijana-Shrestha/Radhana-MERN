@@ -89,3 +89,72 @@
   top: 0 !important;
   z-index: 50 !important;
 }
+
+/* Marquee animation for companies */
+@keyframes marqueeAnim {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marqueeAnim 30s linear infinite;
+  will-change: transform;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Company card styles */
+.company-card {
+  transition: all 0.3s;
+}
+.company-card:hover {
+  border-color: #145faf;
+  box-shadow: 0 4px 16px rgba(20, 95, 175, 0.12);
+  transform: translateY(-3px);
+}
+
+/* Category card styles */
+.cat-card {
+  transition: all 0.35s ease;
+  cursor: pointer;
+}
+.cat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-36px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+.reveal-right {
+  opacity: 0;
+  transform: translateX(36px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+.reveal-left.visible,
+.reveal-right.visible {
+  opacity: 1;
+  transform: none;
+}

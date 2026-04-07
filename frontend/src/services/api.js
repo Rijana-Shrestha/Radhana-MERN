@@ -1,9 +1,10 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || "/api",
+  baseURL: "http://localhost:5000/api", // YOUR BACKEND URL
 });
 
+// Add token to requests if it exists
 API.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("token");
@@ -13,17 +14,6 @@ API.interceptors.request.use(
     return config;
   },
   (error) => {
-    return Promise.reject(error);
-  },
-);
-
-API.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    if (error.response?.status === 401) {
-      localStorage.removeItem("token");
-      window.location.href = "/login";
-    }
     return Promise.reject(error);
   },
 );
